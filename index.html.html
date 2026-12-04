@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petualangan Cahaya Ajaib</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{--y:#ffd93b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif;background:#0b1440;color:#fff;display:flex;flex-direction:column;overflow:hidden}
+#top{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#0a1033}
+#st{display:flex;gap:5px;overflow-x:auto;flex:1}
+.chip{border:2px solid #3b4fa8;background:#16246b;color:#fff;border-radius:99px;padding:3px 11px;font:inherit;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--y);color:#1a1a40;border-color:var(--y)}.chip.done{border-color:#4ade80}
+.ic{width:38px;height:38px;border-radius:50%;border:2px solid #3b4fa8;background:#16246b;color:#fff;font-size:1.1rem;cursor:pointer;flex:none}
+.ic[aria-pressed=false]{opacity:.5}
+main{flex:1;position:relative;overflow:hidden}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:10px 14px;gap:9px;overflow:auto;text-align:center}
+.scr>:first-child{margin-top:auto}.scr>:last-child{margin-bottom:auto}
+.scr.on{display:flex;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(1.7rem,5vw,3.2rem);color:var(--y);line-height:1.1;text-shadow:0 3px 0 #0006;animation:bnc 1.2s ease both}
+@keyframes bnc{0%{transform:translateY(-120px);opacity:0}55%{transform:translateY(14px);opacity:1}75%{transform:translateY(-8px)}100%{transform:none}}
+h2{font-size:clamp(1.2rem,3.4vw,1.9rem);color:var(--y)}
+.sub{font-size:clamp(1rem,2.6vw,1.4rem)}
+.hint{font-size:.95rem;color:#cfe0ff}
+.btn{background:linear-gradient(#ffe66d,#ffc000);color:#1a1a40;border:0;border-radius:99px;padding:10px 24px;font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer;box-shadow:0 5px 0 #b88400;transition:transform .15s}
+.btn:hover,.btn:focus-visible{transform:scale(1.08)}.btn:active{transform:translateY(3px)}
+.btn.alt{background:#fff;box-shadow:0 5px 0 #9aa5d6}.btn.pulse{animation:pl 1s infinite}
+@keyframes pl{50%{transform:scale(1.1)}}
+.nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+svg.big{width:100%;max-width:760px;max-height:44vh;border-radius:18px;background:#0e1c5a;touch-action:none}
+.cah{width:64px;height:64px;flex:none;filter:drop-shadow(0 0 8px #ffe14d)}
+.wg{transform-origin:50px 42px;animation:fw .15s infinite alternate}@keyframes fw{to{transform:scaleY(.7)}}
+#s1{background:#0b1440;justify-content:center;overflow:hidden}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#s1>*:not(#bg){position:relative;z-index:1}
+.fly{width:100px;height:100px;animation:fly 7s ease-in-out infinite}
+@keyframes fly{0%{transform:translate(-60px,0)}25%{transform:translate(0,-26px) rotate(8deg)}50%{transform:translate(60px,4px)}75%{transform:translate(0,22px) rotate(-8deg)}100%{transform:translate(-60px,0)}}
+#s1 .btn{font-size:1.5rem;padding:14px 36px;animation:pl 1.6s infinite}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.tabs .chip{font-size:.95rem;padding:6px 14px}
+.msg{min-height:2.6em;font-weight:700;font-size:1.05rem;max-width:760px}.msg.ok{color:#86efac}
+.cards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;width:100%}
+.card{flex:1 1 280px;max-width:380px;background:#16246b;border:3px solid #3b4fa8;border-radius:20px;padding:10px;color:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:transform .2s}
+.card:hover,.card:focus-visible{transform:scale(1.04);border-color:var(--y)}.card.seen{border-color:#4ade80}
+.card svg{width:100%;border-radius:12px;background:#0e3b43}.card small{color:#cfe0ff}
+.qt{font-size:clamp(1.05rem,2.8vw,1.5rem);font-weight:700;max-width:760px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;width:min(100%,760px)}
+.opt{border:0;border-radius:40px;padding:12px 18px;font:inherit;font-weight:700;font-size:1.05rem;color:#14213d;cursor:pointer;text-align:left;box-shadow:0 5px 0 #0004;transition:transform .15s}
+.opt:not(:disabled):hover{transform:scale(1.04)}
+.c0{background:#ffd93b}.c1{background:#7ee0c3}.c2{background:#ff9d76}.c3{background:#b69cff}
+.opt b{background:#fff;border-radius:50%;display:inline-block;width:1.7em;height:1.7em;text-align:center;margin-right:8px}
+.opt.right{background:#4ade80;outline:4px solid #fff}.opt.wrong{background:#f87171;animation:sh .4s}
+.opt:disabled:not(.right):not(.wrong){opacity:.5}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{max-width:760px;border-radius:16px;padding:0 14px}.fb.good{background:#14532d;padding:10px 14px}.fb.bad{background:#7f1d1d;padding:10px 14px}
+.fb p{margin-top:6px;font-size:.95rem}
+.score{font-size:3rem;font-weight:800;color:var(--y)}.score span{font-size:4.5rem}
+.rec{display:grid;gap:8px;width:min(100%,640px)}.rec div{background:#16246b;border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;text-align:left}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;width:min(100%,760px);font-size:.92rem}.sum div{background:#1d3a8f;border-radius:12px;padding:8px}
+details{font-size:.85rem;max-width:640px;text-align:left}
+#cap{display:flex;gap:8px;align-items:center;padding:6px 12px;background:#0a1033;min-height:56px}
+#cap.off{display:none}#cap p{font-size:.95rem;max-height:4.3em;overflow:auto;text-align:left}
+#modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:9;padding:12px}
+#modal.on{display:flex}#mb{background:#16246b;border:3px solid var(--y);border-radius:22px;padding:14px;width:min(100%,520px);max-height:94vh;overflow:auto;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;animation:in .3s}
+#mb svg{width:100%;border-radius:12px;background:#0e3b43}.badge{background:#fde047;color:#422006;border-radius:99px;padding:4px 16px;font-weight:800}
+svg.g .sb{transform:translate(14px,0);transition:transform .6s}svg.g.nw .sb{transform:none}svg.g.nw .wt,svg.g.nw .ray{opacity:0}.wt,.ray{transition:opacity .6s}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="cah" viewBox="0 0 100 100">
+<g class="wg"><ellipse cx="30" cy="42" rx="22" ry="10" transform="rotate(-35 30 42)" fill="#cfefff" opacity=".85"/><ellipse cx="70" cy="42" rx="22" ry="10" transform="rotate(35 70 42)" fill="#cfefff" opacity=".85"/></g>
+<circle cx="50" cy="76" r="22" fill="#ffe14d" opacity=".35"/><ellipse cx="50" cy="74" rx="15" ry="17" fill="#ffe14d" stroke="#f5a800" stroke-width="2"/>
+<path d="M44 30L38 13M56 30L62 13" stroke="#5a3b1e" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="12" r="3" fill="#ffe14d"/><circle cx="62" cy="12" r="3" fill="#ffe14d"/>
+<circle cx="50" cy="44" r="17" fill="#8a5a2b"/><circle cx="43" cy="42" r="6" fill="#fff"/><circle cx="57" cy="42" r="6" fill="#fff"/><circle cx="44" cy="43" r="2.5" fill="#111"/><circle cx="58" cy="43" r="2.5" fill="#111"/>
+<g fill="none" stroke="#222" stroke-width="1.6"><circle cx="43" cy="42" r="7"/><circle cx="57" cy="42" r="7"/><path d="M50 42h0"/></g><path d="M43 52Q50 59 57 52" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol></defs></svg>
+
+<div id="top"><div id="st"></div>
+<button class="ic" id="bSnd" aria-pressed="true" title="Suara (musik, efek, narasi) hidup/mati" aria-label="Aktifkan atau nonaktifkan suara">🔊</button>
+<button class="ic" id="bNar" title="Putar ulang narasi" aria-label="Putar ulang narasi">🗣</button>
+<button class="ic" id="bCC" aria-pressed="true" title="Takarir hidup/mati" aria-label="Takarir">CC</button>
+<button class="ic" id="bFs" title="Layar penuh" aria-label="Layar penuh">⛶</button></div>
+
+<main>
+<section class="scr on" id="s1">
+<svg id="bg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi kamar anak dengan karakter kunang-kunang menyambut pelajaran cahaya.">
+<rect width="800" height="450" fill="#0b1440"/><rect y="390" width="800" height="60" fill="#1b2b7a"/>
+<rect x="520" y="50" width="230" height="190" fill="#1a2a78" stroke="#f5e6b3" stroke-width="9"/><path d="M635 50v190M520 145h230" stroke="#f5e6b3" stroke-width="6"/>
+<circle cx="580" cy="100" r="24" fill="#fff3b0"/><g fill="#fff"><circle cx="680" cy="90" r="2"><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle><circle cx="700" cy="190" r="2"><animate attributeName="opacity" values=".2;1;.2" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="560" cy="200" r="2"/></g>
+<rect x="0" y="330" width="330" height="90" rx="14" fill="#2e4bb5"/><rect x="20" y="312" width="90" height="34" rx="14" fill="#fff"/><rect x="250" y="318" width="90" height="22" rx="6" fill="#444" transform="rotate(-20 250 318)"/>
+<polygon points="335,318 520,60 520,235" fill="#ffe66d"><animate attributeName="opacity" values=".55;.25;.55" dur="2.5s" repeatCount="indefinite"/></polygon></svg>
+<svg class="fly" viewBox="0 0 100 100" role="img" aria-label="Cahyadi, maskot kunang-kunang"><use href="#cah"/></svg>
+<h1>Petualangan Cahaya Ajaib di Sekitar Kita!</h1>
+<p class="sub">Kenapa Senter Bisa Menyorot Jauh? Yuk, Cari Tahu!</p>
+<button class="btn" id="bStart">Mulai Berpetualang!</button>
+</section>
+
+<section class="scr" id="s2"><h2>Sifat 1 &amp; 2: Lurus dan Tembus Pandang!</h2>
+<div class="tabs"><button class="chip on" data-m="1">Sifat 1: Cahaya Merambat Lurus</button><button class="chip" data-m="2">Sifat 2: Cahaya Menembus Benda Bening</button></div>
+<p class="hint" id="ex"></p>
+<svg class="big" id="sim" viewBox="0 0 800 400" role="img" tabindex="0" aria-label="Animasi percobaan cahaya senter menembus kardus berlubang dan kaca bening. Geser senter dengan jari, mouse, atau tombol panah."><g id="dyn"></g></svg>
+<p class="msg" id="simMsg" aria-live="polite"></p>
+<div class="nav"><button class="btn alt" data-go="s1">Kembali</button><button class="btn" data-go="s3">Lanjut ke Sifat Berikutnya</button></div></section>
+
+<section class="scr" id="s3"><h2>Memantul dan Membengkok!</h2>
+<p class="hint">Ketuk objek untuk melihat penjelasannya. Bintang: <b id="stars">0/2</b></p>
+<div class="cards" id="cards"></div>
+<div class="nav"><button class="btn alt" data-go="s2">Kembali</button><button class="btn" id="n3" data-go="s4">Menuju Kuis Tantangan</button></div></section>
+
+<section class="scr" id="s4"></section><section class="scr" id="q1"></section><section class="scr" id="q2"></section><section class="scr" id="hasil"></section>
+</main>
+<div id="cap"><svg class="cah" viewBox="0 0 100 100" role="img" aria-label="Cahyadi"><use href="#cah"/></svg><p aria-live="off"></p></div>
+<div id="modal" role="dialog" aria-modal="true"><div id="mb"></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const N={
+s1:"Halo, teman-teman hebat kelas 5! Pernahkah kalian bertanya-tanya, kenapa senter bisa menembus kegelapan malam, atau mengapa sendok di dalam segelas air tampak patah? Wah, ada kekuatan super apa ya di balik semua itu? Yuk, kita bedah rahasianya bareng-bareng dalam Petualangan Cahaya Ajaib!",
+s2:"Sifat pertama cahaya adalah... jeng-jeng! Cahaya selalu merambat lurus! Coba bayangkan kamu menyalakan senter di kamar yang gelap, sinarnya pasti membentuk garis lurus ke depan, kan? Nah, sifat kedua, cahaya itu suka iseng menembus benda bening seperti kaca jendela, tapi langsung mental atau terhalang kalau ketemu tembok atau buku tebal. Makanya, terbentuklah bayangan!",
+s3:"Wah, dua sifat berikutnya keren banget, lho! Ketiga, cahaya bisa dipantulkan, seperti saat kamu ngaca di cermin atau melihat spion motor. Cahayanya memantul balik ke mata kita! Keempat, cahaya bisa dibiaskan atau dibelokkan. Pernah lihat sendok di gelas air teh manis kakek keliatan patah? Padahal aslinya utuh lho! Itu karena cahaya berbelok saat melewati medium air dan udara!",
+s4:"Saatnya uji kemampuan detektif cahaya kalian! Coba perhatikan pertanyaan di layar: Kenapa ya dasar kolam renang yang jernih kelihatan lebih dangkal dari aslinya? Apakah karena merambat lurus, dibiaskan, atau dipantulkan? Silakan ketuk jawaban yang paling tepat di layar kamu!",
+q1:"Saat kamu berkaca di cermin rias pagi hari, bayangan tubuhmu terlihat jelas di dalam cermin. Peristiwa ini menunjukkan bahwa cahaya memiliki sifat apa? Pilih jawaban yang paling tepat!",
+q2:"Perhatikan contoh berikut: pensil yang dimasukkan ke dalam gelas berisi air bening tampak terlihat patah di bagian permukaannya. Hal ini membuktikan bahwa cahaya apa? Pilih jawaban yang paling tepat!",
+hasil:"Kerja bagus, Detektif Cahaya! Ini rekap skor dan rangkuman petualanganmu."};
+const T={m:"Cahaya bisa dipantulkan, seperti saat kamu ngaca di cermin atau melihat spion motor. Cahayanya memantul balik ke mata kita!",
+g:"Cahaya bisa dibiaskan atau dibelokkan. Sendok di gelas air teh manis terlihat patah, padahal aslinya utuh! Itu karena cahaya berbelok saat melewati medium air dan udara."};
+/* ===== Audio ===== */
+let ac,sound=true,started=false,bT,bi=0;
+function A(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state=="suspended")ac.resume();return ac}
+function tone(f,t0,d,ty,v){const a=A();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.15,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function noise(t0,d,v){const a=A();if(!a)return;const n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type="bandpass";f.frequency.value=1800;g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(a.destination);s.start(a.currentTime+t0)}
+const SFX={chime(){[784,988,1175,1568].forEach((f,i)=>tone(f,i*.09,.6,"sine",.18))},ting(){tone(1760,0,.6,"sine",.2);tone(2349,.06,.5,"sine",.1)},clap(){for(let i=0;i<14;i++)noise(i*.11+Math.random()*.05,.08,.5)},oops(){tone(220,0,.25,"triangle",.18);tone(165,.2,.3,"triangle",.18)},pop(){tone(520,0,.1,"square",.05)}};
+const play=n=>{if(sound)SFX[n]()};
+function startBgm(){stopBgm();const nt=[523,587,659,784,880,784,659,587],pt=[0,2,4,2,1,3,5,3,0,4,2,6];bT=setInterval(()=>{if(!sound||!ac)return;tone(nt[pt[bi%pt.length]%nt.length],0,.55,"triangle",.03);if(bi%4==0)tone(262,0,.9,"sine",.025);bi++},430)}
+function stopBgm(){clearInterval(bT)}
+function say(t){const S=window.speechSynthesis;if(!S)return;S.cancel();if(!sound||!t)return;const u=new SpeechSynthesisUtterance(t);u.lang="id-ID";u.rate=.95;u.pitch=1.15;const v=S.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("id"));if(v)u.voice=v;S.speak(u)}
+/* ===== Navigasi ===== */
+const ORD=["s1","s2","s3","s4","q1","q2","hasil"],LB=["S-01","S-02","S-03","S-04","Q-01","Q-02","Skor"],vis={};let cur="s1";
+$("#st").innerHTML=ORD.map((k,i)=>`<button class="chip" data-go="${k}">${LB[i]}</button>`).join("");
+function go(id){cur=id;vis[id]=1;if(window.speechSynthesis)speechSynthesis.cancel();closeM();
+ $$(".scr").forEach(s=>s.classList.toggle("on",s.id==id));
+ if(Q[id])mk(id);if(id=="hasil")res();if(id=="s2")setM(M);if(id=="s3")stars();
+ $$("#st .chip").forEach(c=>{c.classList.toggle("on",c.dataset.go==id);c.classList.toggle("done",!!vis[c.dataset.go]&&c.dataset.go!=id)});
+ $("#cap p").textContent=N[id];if(started)say(N[id]);$("#"+id).scrollTop=0}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){play("pop");go(g.dataset.go)}});
+document.addEventListener("pointerdown",()=>{if(!started){started=true;A();if(sound)startBgm()}},{once:true});
+$("#bStart").addEventListener("click",()=>{play("chime")});
+$("#bSnd").onclick=e=>{sound=!sound;e.target.textContent=sound?"🔊":"🔇";e.target.setAttribute("aria-pressed",sound);if(sound){A();startBgm();say(N[cur])}else{stopBgm();speechSynthesis&&speechSynthesis.cancel()}};
+$("#bNar").onclick=()=>{if(!sound)$("#bSnd").click();else{A();say(N[cur])}};
+$("#bCC").onclick=e=>{const o=$("#cap").classList.toggle("off");e.target.setAttribute("aria-pressed",!o)};
+$("#bFs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closeM()});
+/* ===== S-02 simulasi senter ===== */
+let M=1,fy=90,ps=null;const sn={},OB={1:[280,400,520].map(x=>({x,g:[175,225]})),2:[{x:440,g:[20,200]}]};
+const EX={1:"Contoh: Senter menembus celah kardus sejajar",2:"Contoh: Kaca jendela vs Dinding kayu (buku tebal)"};
+function setM(m){M=m;fy=m==1?90:310;ps=null;$$(".tabs .chip").forEach(c=>c.classList.toggle("on",+c.dataset.m==m));$("#ex").textContent=EX[m]+" — geser senter naik/turun!";draw()}
+$$(".tabs .chip").forEach(c=>c.onclick=()=>{play("pop");setM(+c.dataset.m)});
+function draw(){let h='<rect x="740" width="60" height="400" fill="#e8e0cf"/><text x="770" y="205" font-size="18" fill="#6b5b3a" text-anchor="middle" transform="rotate(90 770 200)">Dinding</text>',ex=740,bl=null;
+ for(const o of OB[M])if(fy<o.g[0]||fy>o.g[1]){ex=o.x-12;bl=o;break}
+ if(M==1){OB[1].forEach((o,i)=>{h+=`<rect x="${o.x-12}" y="20" width="24" height="155" rx="4" fill="#c89b5e" stroke="#8a6330" stroke-width="3"/><rect x="${o.x-12}" y="225" width="24" height="155" rx="4" fill="#c89b5e" stroke="#8a6330" stroke-width="3"/><text x="${o.x}" y="12" font-size="15" fill="#fff" text-anchor="middle">Kardus ${i+1}</text>`});
+  if(bl)h+='<rect x="100" y="175" width="640" height="50" fill="#fff" opacity=".1" stroke="#ffe66d" stroke-dasharray="8 6"/>'}
+ else{h+=`<rect x="428" y="20" width="24" height="180" fill="#aee6ff" opacity=".6" stroke="#fff" stroke-width="3"/><path d="M434 40l12 0M434 60l12 0" stroke="#fff" stroke-width="3"/><rect x="428" y="200" width="24" height="180" rx="4" fill="#d9433f" stroke="${bl?'#ffe66d':'#7f1d1d'}" stroke-width="${bl?6:3}"/><text x="440" y="14" font-size="15" fill="#fff" text-anchor="middle">Kaca bening</text><text x="440" y="396" font-size="15" fill="#fff" text-anchor="middle">Buku tebal</text>`;
+  if(bl)h+='<rect x="452" y="200" width="288" height="180" fill="#000" opacity=".4"/><text x="596" y="295" font-size="20" fill="#fff" text-anchor="middle">Bayangan</text>'}
+ h+=`<line x1="100" y1="${fy}" x2="${ex}" y2="${fy}" stroke="#ffe66d" stroke-width="16" opacity=".35" stroke-linecap="round"/><line x1="100" y1="${fy}" x2="${ex}" y2="${fy}" stroke="#fff8c9" stroke-width="4"/>`;
+ if(!bl)h+=`<circle cx="738" cy="${fy}" r="26" fill="#fff6c2" opacity=".85"/>`;else h+=`<circle cx="${ex}" cy="${fy}" r="9" fill="#fff6c2"/>`;
+ h+=`<g style="cursor:grab"><rect x="20" y="${fy-12}" width="50" height="24" rx="6" fill="#555"/><polygon points="70,${fy-12} 100,${fy-22} 100,${fy+22} 70,${fy+12}" fill="#ffd93b"/><text x="45" y="${fy-20}" font-size="20" fill="#fff" text-anchor="middle">⇅</text></g>`;
+ $("#dyn").innerHTML=h;
+ const ok=!bl,k=M+"-"+ok;let t;
+ if(M==1)t=ok?"Cahaya merambat lurus: sinar melewati ketiga lubang kardus!":"Sinar terhalang kardus. Geser senter sampai sejajar dengan lubang!";
+ else t=ok?"Hebat! Kaca itu benda bening.":"Buku tebal menghalangi cahaya, terbentuklah bayangan! Coba arahkan senter ke kaca bening.";
+ const m=$("#simMsg");m.textContent=t;m.className="msg"+(ok?" ok":"");
+ if(sn[M]!==k){if(sn[M]!==undefined||true){if(ok)play("ting");else if(sn[M]!==undefined)play("pop")}sn[M]=k}}
+function sy(e){const s=$("#sim"),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());fy=Math.max(40,Math.min(360,Math.round(p.y)));draw()}
+const sim=$("#sim");sim.addEventListener("pointerdown",e=>{ps=e.pointerId;sim.setPointerCapture(ps);sy(e)});
+sim.addEventListener("pointermove",e=>{if(ps===e.pointerId)sy(e)});sim.addEventListener("pointerup",()=>ps=null);
+sim.addEventListener("keydown",e=>{if(e.key=="ArrowUp"||e.key=="ArrowDown"){e.preventDefault();fy=Math.max(40,Math.min(360,fy+(e.key=="ArrowUp"?-12:12)));draw()}});
+/* ===== S-03 ilustrasi & popup ===== */
+const svgM=()=>`<svg viewBox="0 0 300 180" role="img" aria-label="Sinar laser mengenai cermin datar dan dipantulkan, seperti bola basket memantul di lantai."><rect x="60" y="140" width="180" height="14" rx="4" fill="#9be7ff" stroke="#fff" stroke-width="2"/><text x="150" y="172" font-size="13" fill="#fff" text-anchor="middle">Cermin datar</text><rect x="14" y="14" width="22" height="14" fill="#555" transform="rotate(42 25 21)"/><path d="M30 30L150 140L270 30" stroke="#ff3b3b" stroke-width="3" fill="none" stroke-dasharray="400" stroke-dashoffset="400"><animate attributeName="stroke-dashoffset" from="400" to="0" dur="2s" repeatCount="indefinite"/></path><circle r="9" fill="#ff8a3d"><animateMotion path="M30,30 L150,140 L270,30" dur="2s" repeatCount="indefinite"/></circle><text x="270" y="24" font-size="22" text-anchor="middle">👁</text></svg>`;
+const svgG=()=>`<svg class="g" viewBox="0 0 300 180" role="img" aria-label="Ilustrasi visual sendok tampak patah di dalam gelas air."><rect class="wt" x="103" y="80" width="94" height="77" fill="#4db8ff" opacity=".6"/><line x1="130" y1="0" x2="150" y2="80" stroke="#ffd93b" stroke-width="10" stroke-linecap="round"/><g class="sb"><line x1="150" y1="80" x2="167" y2="150" stroke="#ffd93b" stroke-width="10" stroke-linecap="round"/></g><rect x="100" y="30" width="100" height="130" rx="8" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-width="3"/><path class="ray" d="M181 150L188 80L262 26" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/><text x="272" y="24" font-size="22" text-anchor="middle">👁</text><text x="150" y="176" font-size="13" fill="#fff" text-anchor="middle">Gelas berisi air</text></svg>`;
+const V={};
+$("#cards").innerHTML=`<button class="card" data-o="m">${svgM()}<b>Sifat 3: Cahaya Dapat Dipantulkan (Refleksi)</b><small>Contoh: Cermin datar &amp; Spion kendaraan</small></button><button class="card" data-o="g">${svgG()}<b>Sifat 4: Cahaya Dapat Dibiaskan (Refraksi)</b><small>Contoh: Sendok di dalam gelas berisi air terlihat patah</small></button>`;
+$$(".card").forEach(c=>c.onclick=()=>{const k=c.dataset.o;V[k]=1;c.classList.add("seen");play("chime");stars();openM(k,k=="m"?"Cermin: Cahaya Dipantulkan":"Gelas Berisi Air: Cahaya Dibiaskan","Tutup",null,true)});
+function stars(){const n=Object.keys(V).length;$("#stars").textContent="⭐".repeat(n)+" "+n+"/2";$("#n3").classList.toggle("pulse",n==2)}
+function openM(k,title,btn,cb,badge){$("#mb").innerHTML=`<h3>${title}</h3>${k=="m"?svgM():svgG()}<p>${T[k]}</p>${k=="g"?'<button class="btn alt" id="tg">💧 Kosongkan / Isi air</button>':""}${badge?'<div class="badge">⭐ Paham Konsep!</div>':""}<button class="btn" id="mc">${btn}</button>`;
+ $("#modal").classList.add("on");$("#mc").onclick=()=>{closeM();if(cb)cb()};$("#mc").focus();const t=$("#tg");if(t)t.onclick=()=>{$("#mb svg").classList.toggle("nw");play("pop")}}
+function closeM(){$("#modal").classList.remove("on")}
+$("#modal").addEventListener("click",e=>{if(e.target.id=="modal")closeM()});
+/* ===== Kuis ===== */
+const pool=`<svg class="big" viewBox="0 0 400 190" role="img" aria-label="Ilustrasi anak melihat kolam renang dengan opsi jawaban kuis interaktif."><rect width="400" height="60" fill="#bfe9ff"/><rect y="60" width="400" height="130" fill="#38bdf8"/><circle cx="60" cy="34" r="16" fill="#ffcf9f"/><rect x="48" y="50" width="24" height="30" rx="8" fill="#ff8a3d"/><text x="92" y="22" font-size="30" fill="#7c3aed" font-weight="bold">?</text><line x1="130" y1="125" x2="390" y2="125" stroke="#ffe66d" stroke-width="3" stroke-dasharray="8 6"/><text x="260" y="118" font-size="14" fill="#fff" text-anchor="middle">dasar tampak dangkal</text><line x1="130" y1="180" x2="390" y2="180" stroke="#0b1440" stroke-width="3" stroke-dasharray="8 6"/><text x="260" y="172" font-size="14" fill="#0b1440" text-anchor="middle">dasar sebenarnya</text></svg>`;
+const mas='<svg class="cah" viewBox="0 0 100 100" aria-hidden="true"><use href="#cah"/></svg>';
+const Q={
+s4:{h:"Tantangan Detektif Cahaya!",img:pool,q:"Mengapa dasar kolam renang yang jernih terlihat lebih dangkal dari kedalaman aslinya?",o:["Karena cahaya merambat lurus.","Karena cahaya dapat dibiaskan air.","Karena cahaya dapat dipantulkan cermin."],k:1,ok:"Hebat! Benar sekali, itu adalah contoh sifat pembiasan cahaya!",no:"Ups, hampir tepat! Coba ingat lagi materi tentang sendok di dalam air tadi ya. Coba lagi yuk!",nx:'<button class="btn" data-go="q1">Lanjut ke Kuis Evaluasi</button><button class="btn alt" data-go="s1">Selesai / Kembali ke Menu Utama</button>'},
+q1:{h:"Kuis Evaluasi Q-01",img:mas,q:"Saat kamu berkaca di cermin rias pagi hari, bayangan tubuhmu terlihat jelas di dalam cermin. Peristiwa ini menunjukkan bahwa cahaya memiliki sifat...",o:["Menembus benda bening","Dapat dipantulkan","Dapat dibiaskan","Merambat lurus"],k:1,ok:"Keren banget! Betul, cermin memantulkan cahaya kembali ke mata kita sehingga bayangan bisa terlihat.",no:"Belum tepat, kawan. Cermin tidak meneruskan atau membengkokkan cahaya, melainkan memantulkannya kembali. Yuk coba ingat lagi!",why:"Cermin datar memiliki permukaan licin dan mengkilap yang memantulkan kembali berkas cahaya yang mengenainya ke arah mata, sehingga terbentuk bayangan.",rv:["m","Kilas Balik S-03: Pemantulan"],nx:'<button class="btn" data-go="q2">Lanjut ke Q-02</button>'},
+q2:{h:"Kuis Evaluasi Q-02",img:mas,q:"Perhatikan contoh berikut: Pensil yang dimasukkan ke dalam gelas berisi air bening tampak terlihat patah di bagian permukaannya. Hal ini membuktikan bahwa cahaya...",o:["Merambat lurus tanpa halangan","Mengalami pemantulan sempurna","Dapat dibiaskan saat melewati dua medium berbeda","Dapat menembus benda gelap"],k:2,ok:"Luar biasa! Analisis kamu tajam sekali layaknya detektif cilik!",no:"Kurang tepat, ingat ya bahwa perpindahan cahaya dari udara ke air menyebabkan pembelokan (pembiasan). Ayo coba sekali lagi!",why:"Cahaya dibiaskan ketika merambat dari medium udara ke medium air yang kerapatannya berbeda, sehingga arah rambatannya berbelok.",rv:["g","Ulangan Singkat: Pembiasan Cahaya"],nx:'<button class="btn" data-go="hasil">Lihat Rangkuman Akhir</button>'}};
+let R,log=[];const rst=()=>{R={s4:{n:0,ok:0},q1:{n:0,ok:0},q2:{n:0,ok:0}}};rst();
+function mk(id){const c=Q[id],s=$("#"+id);s.innerHTML=`<h2>${c.h}</h2>${c.img}<p class="qt">${c.q}</p><div class="opts">${c.o.map((t,i)=>`<button class="opt c${i}" data-i="${i}"><b>${"ABCD"[i]}</b>${t}</button>`).join("")}</div><div class="fb" aria-live="polite"></div><div class="nav"></div>`;
+ s.querySelectorAll(".opt").forEach(b=>b.onclick=()=>ans(id,+b.dataset.i))}
+function ans(id,i){const c=Q[id],s=$("#"+id),fb=s.querySelector(".fb"),nv=s.querySelector(".nav"),ok=i==c.k;R[id].n++;
+ log.push(`${LB[ORD.indexOf(id)]}: pilihan ${"ABCD"[i]} — ${ok?"benar":"salah"}`);try{localStorage.setItem("pca-log",JSON.stringify(log))}catch(e){}
+ s.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j==i)b.classList.add(ok?"right":"wrong");else if(ok&&j==c.k)b.classList.add("right")});
+ if(ok){R[id].ok=1;play("clap");fb.className="fb good";fb.innerHTML=`<b>✅ ${c.ok}</b>${c.why?`<p>🔬 <u>Alasan ilmiah:</u> ${c.why}</p>`:""}`;nv.innerHTML=c.nx;$("#cap p").textContent=c.ok;say(c.ok+(c.why?" "+c.why:""))}
+ else{play("oops");fb.className="fb bad";fb.innerHTML=`<b>${c.no}</b>`;nv.innerHTML='<button class="btn" id="rt">Coba Lagi</button>';$("#rt").onclick=()=>mk(id);$("#cap p").textContent=c.no;say(c.no);
+  if(c.rv)setTimeout(()=>{if(cur==id&&!R[id].ok)openM(c.rv[0],c.rv[1],"Mengerti, Coba Lagi",()=>mk(id),false)},1500)}}
+function res(){const sc=["q1","q2"].map(k=>R[k].ok?(R[k].n==1?50:25):0),t=sc[0]+sc[1],row=(l,k,p)=>`<div><span>${l}</span><span>${R[k].ok?"✅ Benar pada percobaan ke-"+R[k].n:"⏳ Belum dijawab benar"}${p!=null?" · "+p+" poin":""}</span></div>`;
+ $("#hasil").innerHTML=`<h2>🏆 Rekap Skor dan Rangkuman</h2><div class="score"><span>${t}</span>/100</div><p class="sub">${t==100?"Detektif Cahaya Sejati! ⭐⭐⭐":t>=50?"Kerja bagus! ⭐⭐":"Ayo coba lagi, kamu pasti bisa! ⭐"}</p><div class="rec">${row("S-04 Tantangan Detektif","s4")}${row("Q-01 Pemantulan","q1",sc[0])}${row("Q-02 Pembiasan","q2",sc[1])}</div>
+ <div class="sum"><div>💡 <b>Sifat 1:</b> cahaya merambat lurus</div><div>🪟 <b>Sifat 2:</b> cahaya menembus benda bening (kaca); terhalang benda gelap sehingga terbentuk bayangan</div><div>🪞 <b>Sifat 3:</b> cahaya dapat dipantulkan (cermin, spion)</div><div>🥄 <b>Sifat 4:</b> cahaya dapat dibiaskan (sendok tampak patah, dasar kolam tampak dangkal)</div></div>
+ <details><summary>Log jawaban</summary>${log.map(l=>"<div>"+l+"</div>").join("")||"Belum ada jawaban."}</details>
+ <div class="nav"><button class="btn" id="rq">Ulangi Kuis</button><button class="btn alt" data-go="s2">Tinjau Materi</button><button class="btn alt" data-go="s1">Kembali ke Menu Utama</button></div>`;
+ $("#rq").onclick=()=>{rst();log=[];go("s4")}}
+setM(1);$("#cap p").textContent=N.s1;go("s1");
+</script></body></html>
